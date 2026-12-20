@@ -63,6 +63,20 @@ npm test는 메모리 DB에서 실행한다. 중복 요청, 다른 회원의 접
 
 JCloud에서 Node.js 24와 npm을 준비하고 위 설치 순서를 따른다. DB와 키는 재시작 후에도 유지되는 위치에 둔다. 외부 접속 포트와 PORT를 연결하고 서버를 계속 실행한다. 다른 컴퓨터에서 접속해 두 계정의 기록이 분리되는지, 새로고침과 재로그인 후에도 기록이 남는지 확인한다. 테스트 계정과 주소는 LMS에 제출한다.
 
+JCloud 최초 배포 시 Node.js 24, npm, Python 3, curl이 설치된 systemd 환경에서 일반 계정으로 실행한다. sudo 권한이 필요하다.
+
+```sh
+cd ~/csai-career
+bash deploy.sh
+```
+
+설치와 테스트를 진행한 후 systemd에 서비스를 등록한다. 이미 등록된 서버에서는 다시 실행하지 않는다. 서버 상태는 다음 명령어로 확인한다.
+
+```sh
+systemctl status csai-career
+```
+
+
 ## 자료와 한계
 
 2026년 12월 20일 기준 국내 124건과 해외 376건을 수록했다. [랠릿](https://www.rallit.com/positions), 기업 채용 페이지, [Pitt CSC · Simplify](https://github.com/SimplifyJobs/Summer2027-Internships), [전북대 학부 홈페이지](https://csai.jbnu.ac.kr/csai/index.do), [교과과정](https://csai.jbnu.ac.kr/csai/36121/subview.do)을 참고했다. 크래프톤 펠로우십 시각은 [모집 포스터 보도](https://www.news33.net/news/articleView.html?idxno=119726)도 참고했다.
